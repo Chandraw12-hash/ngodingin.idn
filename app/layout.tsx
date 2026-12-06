@@ -30,11 +30,20 @@ export const metadata: Metadata = {
   title: "ngodingin.id — Solusi Website untuk UMKM Indonesia",
   description:
     "Jasa pembuatan website profesional untuk UMKM Indonesia. Tampil lebih terpercaya, raih lebih banyak pelanggan. Konsultasi gratis via WhatsApp.",
-  keywords: ["jasa website", "website umkm", "buat website murah", "web developer indonesia", "ngodingin"],
+  keywords: [
+    "jasa website",
+    "website umkm",
+    "buat website murah",
+    "web developer indonesia",
+    "jasa website ciamis",
+    "jasa website tasikmalaya",
+    "ngodingin",
+    "ngodingin.id",
+  ],
   openGraph: {
     title: "ngodingin.id — Solusi Website untuk UMKM Indonesia",
     description: "Website profesional buat bisnis kamu. Mulai dari Rp 500rb.",
-    url: "https://ngodingin.id",
+    url: "https://ngodingin-id.vercel.app/",
     siteName: "ngodingin.id",
     locale: "id_ID",
     type: "website",
