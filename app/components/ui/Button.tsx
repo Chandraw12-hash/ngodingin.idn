@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+﻿import { ReactNode } from "react";
 
 interface ButtonProps {
   children: ReactNode;
@@ -8,10 +8,10 @@ interface ButtonProps {
 }
 
 export default function Button({ children, variant = "primary", href, className }: ButtonProps) {
-  const base = "inline-flex items-center gap-2 rounded px-5 py-3 text-[15px] font-semibold transition-all duration-200 hover:-translate-y-px";
+  const base = "inline-flex min-h-[48px] items-center justify-center rounded-[8px] px-6 text-[16px] font-semibold transition-colors";
   const variants = {
-    primary: "bg-accent text-accent-ink hover:bg-accent-hover",
-    outline: "border border-line text-ink hover:border-accent hover:text-accent",
+    primary: "bg-[#033a68] text-white hover:bg-[#0066b8]",
+    outline: "border border-[#033a68] text-[#033a68] hover:bg-[#f2f7fb]",
   };
 
   const classes = `${base} ${variants[variant]} ${className || ""}`;

@@ -1,244 +1,239 @@
-"use client";
+﻿"use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useLang } from "../../../lib/i18n";
 import LanguageToggle from "../ui/LanguageToggle";
 
-// ⚠️ Ganti dengan nomor WA asli sebelum deploy!
 const WA_HREF =
   "https://wa.me/6282319216326?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// LOGO
-// ─────────────────────────────────────────────────────────────────────────────
-
-function Logo({ label }: { label: string }) {
+function Brand({ light = false }: { light?: boolean }) {
   return (
-    <a
-      href="/"
-      className="flex select-none items-center gap-2.5"
-      aria-label={label}
-    >
-      <div className="relative flex h-8 w-8 flex-shrink-0 items-center justify-center rounded">
-        <img
-          src="/logo/logo.jpeg"
-          alt=""
-          aria-hidden
-          className="h-full w-full object-contain"
-          onError={(e) => {
-            const img = e.currentTarget as HTMLImageElement;
-            img.style.display = "none";
-            const wrap = img.parentElement!;
-            const fb = document.createElement("span");
-            fb.textContent = "NG";
-            fb.setAttribute("aria-hidden", "true");
-            fb.style.cssText = "color:var(--accent);font-size:12px;font-weight:700;font-family:var(--font-display),Georgia,serif;";
-            wrap.appendChild(fb);
-          }}
-        />
-      </div>
-      <span className="text-[16px] font-semibold tracking-[-0.02em] text-ink">
-        ngodingin<span className="text-accent">.id</span>
-      </span>
-    </a>
-  );
-}
-
-function LogoText() {
-  return (
-    <span className="text-[16px] font-semibold tracking-[-0.02em] text-ink">
-      ngodingin<span className="text-accent">.id</span>
+    <span className={`text-[18px] font-bold tracking-[-0.03em] ${light ? "text-white" : "text-[#033a68]"}`}>
+      ngodingin<span className={light ? "text-white/75" : "text-[#0066b8]"}>.id</span>
     </span>
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// NAVBAR
-// ─────────────────────────────────────────────────────────────────────────────
-
 export default function Navbar() {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Scroll → solid background + border bawah tipis
+  const panelRef = useRef<HTMLDivElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    const fn = () => setSolid(window.scrollY > 20);
-    fn();
-    window.addEventListener("scroll", fn, { passive: true });
-    return () => window.removeEventListener("scroll", fn);
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Kunci scroll body saat drawer terbuka
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!open) return;
+
+    const panel = panelRef.current;
+    const trigger = menuBtnRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 60);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !panel) return;
+
+      const nodes = panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (nodes.length === 0) return;
+
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus();
+    };
   }, [open]);
 
-  // Tutup drawer saat resize ke desktop
   useEffect(() => {
-    const fn = () => { if (window.innerWidth >= 768) setOpen(false); };
+    const fn = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
     window.addEventListener("resize", fn);
     return () => window.removeEventListener("resize", fn);
   }, []);
 
-  // Klik nav link → close lalu smooth scroll
   const handleNavClick = useCallback(
     (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
       e.preventDefault();
       setOpen(false);
-      setTimeout(() => {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-      }, 300);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        document.querySelector(href)?.scrollIntoView({
+          behavior: reduce ? "auto" : "smooth",
+          block: "start",
+        });
+      }, 60);
     },
     []
   );
 
+  const primaryBtn = scrolled
+    ? "bg-[#033a68] text-white hover:bg-[#0066b8]"
+    : "bg-white text-[#033a68] hover:bg-[#f2f7fb]";
+
   return (
     <>
-      {/* ── NAV BAR ──────────────────────────────────────────────────────── */}
-      <header>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-[8px] focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-[#033a68]"
+      >
+        {t.a11y.skipToContent}
+      </a>
+
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+          scrolled ? "border-[#d7e3f0] bg-white" : "border-transparent bg-transparent"
+        }`}
+      >
         <nav
           aria-label={t.nav.navLabel}
-          className={`
-            fixed inset-x-0 top-0 z-50
-            transition-all duration-300
-            ${solid || open
-              ? "border-b border-line bg-surface backdrop-blur-md"
-              : "border-b border-transparent bg-transparent"}
-          `}
+          className="mx-auto flex h-[72px] max-w-[1080px] items-center justify-between gap-4 px-5 md:px-8"
         >
-          <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 md:px-8">
-            <Logo label={t.nav.homeLabel} />
+          <a href="/" aria-label={t.nav.homeLabel} className="flex min-h-[44px] items-center gap-3">
+            <Image
+              src="/logo/logo.jpeg"
+              alt=""
+              width={32}
+              height={32}
+              priority
+              className="h-8 w-8 rounded-[8px] object-cover"
+            />
+            <Brand light={!scrolled} />
+          </a>
 
-            {/* Desktop links */}
-            <ul className="hidden list-none items-center gap-7 md:flex" role="list">
-              {t.nav.links.map(({ label, href }) => (
-                <li key={href}>
-                  <a
-                    href={href}
-                    className="text-sm font-medium text-muted transition-colors duration-200 hover:text-ink"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <ul className="hidden items-center gap-8 lg:flex">
+            {t.nav.links.map(({ label, href }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className={`inline-flex min-h-[44px] items-center text-[15px] font-medium transition-colors ${
+                    scrolled ? "text-[#033a68]/80 hover:text-[#033a68]" : "text-white/85 hover:text-white"
+                  }`}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-            {/* Desktop: bahasa + CTA */}
-            <div className="hidden items-center gap-3 md:flex">
-              <LanguageToggle />
-              <a
-                href={WA_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.hero.waAria}
-                className="
-                  inline-flex items-center gap-2 rounded px-4 py-2 text-[13.5px] font-semibold
-                  bg-accent text-accent-ink
-                  transition-all duration-200 hover:bg-accent-hover hover:-translate-y-px
-                "
-              >
-                {t.nav.cta}
-              </a>
-            </div>
+          <div className="hidden items-center gap-4 lg:flex">
+            <LanguageToggle tone={scrolled ? "light" : "dark"} />
+            <a
+              href={WA_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.nav.ctaAria}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-[8px] px-5 text-[15px] font-semibold transition-colors ${primaryBtn}`}
+            >
+              {t.nav.cta}
+            </a>
+          </div>
 
-            {/* Mobile: bahasa + hamburger */}
-            <div className="flex items-center gap-2 md:hidden">
-              <LanguageToggle size="sm" />
-              <button
-                className="rounded p-2 text-ink transition-colors hover:bg-accent-soft"
-                onClick={() => setOpen((v) => !v)}
-                aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-                aria-expanded={open}
-                aria-controls="mobile-drawer"
-              >
-                {open
-                  ? <X size={20} strokeWidth={2} aria-hidden />
-                  : <Menu size={20} strokeWidth={2} aria-hidden />}
-              </button>
-            </div>
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageToggle size="sm" tone={scrolled ? "light" : "dark"} />
+            <button
+              ref={menuBtnRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[8px] border ${
+                scrolled ? "border-[#d7e3f0] text-[#033a68]" : "border-white/40 text-white"
+              }`}
+              aria-label={t.nav.openMenu}
+              aria-expanded={open}
+              aria-controls="mobile-drawer"
+            >
+              <Menu size={20} aria-hidden />
+            </button>
           </div>
         </nav>
       </header>
 
-      {/* ── MOBILE DRAWER ────────────────────────────────────────────────── */}
-
-      {/* Backdrop */}
       <div
         aria-hidden
         onClick={() => setOpen(false)}
-        className={`
-          fixed inset-0 z-40 bg-ink-20 backdrop-blur-sm transition-opacity duration-300 md:hidden
-          ${open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}
-        `}
+        className={`fixed inset-0 z-[55] bg-[#0b1220]/40 transition-opacity duration-200 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       />
 
-      {/* Drawer panel */}
       <div
+        ref={panelRef}
         id="mobile-drawer"
         role="dialog"
         aria-modal="true"
         aria-label={t.nav.drawerLabel}
-        className={`
-          fixed right-0 top-0 z-50 flex h-full w-[min(72vw,300px)] flex-col bg-surface md:hidden
-          transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]
-          ${open ? "translate-x-0" : "translate-x-full"}
-        `}
-        style={{ boxShadow: "-16px 0 40px rgba(22,21,15,0.12)" }}
+        aria-hidden={!open}
+        className={`fixed inset-y-0 right-0 z-[60] flex w-[min(84vw,320px)] flex-col border-l border-[#d7e3f0] bg-white transition-[transform,visibility] duration-200 lg:hidden ${
+          open ? "visible translate-x-0" : "invisible translate-x-full"
+        }`}
       >
-        {/* Drawer header */}
-        <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-line px-5">
-          <LogoText />
+        <div className="flex h-[72px] items-center justify-between border-b border-[#d7e3f0] px-5">
+          <Brand />
           <button
+            ref={closeBtnRef}
+            type="button"
             onClick={() => setOpen(false)}
             aria-label={t.nav.closeMenu}
-            className="rounded p-2 text-faint transition-colors hover:bg-accent-soft hover:text-ink"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-[#d7e3f0] text-[#033a68]"
           >
-            <X size={18} strokeWidth={2} aria-hidden />
+            <X size={20} aria-hidden />
           </button>
         </div>
 
-        {/* Drawer links */}
-        <nav aria-label={t.nav.drawerNavLabel} className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4">
-          {t.nav.links.map(({ label, href }, i) => (
+        <nav aria-label={t.nav.drawerNavLabel} className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+          {t.nav.links.map(({ label, href }) => (
             <a
               key={href}
               href={href}
               onClick={handleNavClick(href)}
-              className="
-                flex items-baseline gap-3 rounded px-4 py-3 text-[15px] font-medium text-ink
-                transition-colors hover:bg-accent-soft hover:text-accent
-              "
+              className="flex min-h-[48px] items-center rounded-[8px] px-4 text-[16px] font-medium text-[#033a68] hover:bg-[#f2f7fb]"
             >
-              <span aria-hidden className="font-mono text-[11px] text-faint">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {label}
             </a>
           ))}
         </nav>
 
-        {/* Drawer footer: toggle bahasa + CTA */}
-        <div className="flex-shrink-0 border-t border-line px-4 pb-8 pt-4">
-          <div className="mb-3 flex items-center justify-between">
-            <LanguageToggle size="sm" />
-            <span aria-hidden className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-              {t.nav.drawerNote}
-            </span>
-          </div>
+        <div className="border-t border-[#d7e3f0] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <a
             href={WA_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t.hero.waAria}
-            className="
-              flex w-full items-center justify-center gap-2 rounded bg-accent py-3 text-sm font-semibold text-accent-ink
-              transition-colors hover:bg-accent-hover
-            "
+            aria-label={t.nav.ctaAria}
+            className="flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-[#033a68] px-5 text-[16px] font-semibold text-white hover:bg-[#0066b8]"
           >
-            {t.nav.drawerCta}
+            {t.nav.cta}
           </a>
         </div>
       </div>

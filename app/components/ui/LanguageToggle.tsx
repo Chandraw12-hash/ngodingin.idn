@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLang } from "../../../lib/i18n";
 import type { Lang } from "../../../lib/dict";
@@ -9,47 +9,46 @@ const OPTIONS: { code: Lang; label: string }[] = [
 ];
 
 interface LanguageToggleProps {
-  /** class tambahan untuk wrap */
   className?: string;
-  /** ukuran kecil untuk drawer */
   size?: "sm" | "md";
+  tone?: "light" | "dark";
 }
 
-/**
- * Toggle bahasa ID / EN — pill group monospace.
- */
 export default function LanguageToggle({
   className = "",
   size = "md",
+  tone = "light",
 }: LanguageToggleProps) {
   const { lang, setLang, t } = useLang();
-
-  const pad = size === "sm" ? "px-2 py-1 text-[10px]" : "px-2.5 py-1.5 text-[11px]";
+  const pad = size === "sm" ? "px-2" : "px-3";
+  const activeClass = tone === "dark" ? "text-white" : "text-[#033a68]";
+  const inactiveClass =
+    tone === "dark" ? "text-white/65 hover:text-white" : "text-[#033a68]/55 hover:text-[#033a68]";
+  const divider = tone === "dark" ? "bg-white/30" : "bg-[#033a68]/20";
 
   return (
     <div
       role="group"
       aria-label={t.nav.langGroup}
-      className={`inline-flex items-center rounded border border-line bg-white ${className}`}
+      className={`inline-flex items-center ${className}`}
     >
-      {OPTIONS.map(({ code, label }) => {
+      {OPTIONS.map(({ code, label }, i) => {
         const active = lang === code;
         return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setLang(code)}
-            aria-pressed={active}
-            aria-label={code === "id" ? "Bahasa Indonesia" : "English"}
-            className={`
-              ${pad} rounded font-mono uppercase tracking-[0.1em] transition-colors duration-150
-              ${active
-                ? "bg-accent text-accent-ink"
-                : "text-faint hover:text-ink"}
-            `}
-          >
-            {label}
-          </button>
+          <span key={code} className="inline-flex items-center">
+            {i > 0 && <span aria-hidden className={`mx-0.5 h-4 w-px ${divider}`} />}
+            <button
+              type="button"
+              onClick={() => setLang(code)}
+              aria-pressed={active}
+              aria-label={code === "id" ? "Bahasa Indonesia" : "English"}
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center ${pad} text-[13px] font-semibold tracking-[0.04em] transition-colors ${
+                active ? activeClass : inactiveClass
+              }`}
+            >
+              {label}
+            </button>
+          </span>
         );
       })}
     </div>

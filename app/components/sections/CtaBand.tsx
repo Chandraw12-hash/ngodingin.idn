@@ -1,15 +1,16 @@
-"use client";
+﻿"use client";
 
-import Reveal from "../ui/Reveal";
 import { useLang } from "../../../lib/i18n";
 
-// ⚠️ Ganti dengan nomor WA asli sebelum deploy!
 const WA_HREF =
   "https://wa.me/6282319216326?text=Halo%2C%20saya%20ingin%20konsultasi%20gratis";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// CTA BAND — pita aksen penuh sebelum footer, standar agency
-// ─────────────────────────────────────────────────────────────────────────────
+const GRID_BG = {
+  backgroundColor: "#033a68",
+  backgroundImage:
+    "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
+  backgroundSize: "40px 40px",
+};
 
 export default function CtaBand() {
   const { t } = useLang();
@@ -19,56 +20,36 @@ export default function CtaBand() {
     <section
       id="kontak"
       aria-labelledby={c.headingId}
-      className="bg-accent"
+      style={GRID_BG}
+      className="scroll-mt-[72px] border-t border-white/15 text-white"
     >
-      <div className="mx-auto max-w-site px-5 py-16 text-center md:px-8 md:py-24">
-        <Reveal>
-          <p aria-hidden className="font-mono text-[12px] uppercase tracking-[0.14em] text-accent-ink-80">
-            <span className="mr-3">{c.num}</span>
-            {c.kicker}
-          </p>
+      <div className="mx-auto max-w-[1080px] px-5 py-20 md:py-24 text-center">
+        <h2
+          id={c.headingId}
+          className="mx-auto max-w-[720px] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.2] tracking-[-0.02em] text-white"
+        >
+          {c.title}
+        </h2>
 
-          <h2
-            id={c.headingId}
-            className="mx-auto mt-5 max-w-[20ch] text-3xl text-white md:text-5xl"
+        <p className="mx-auto mt-6 max-w-[56ch] text-[16px] leading-relaxed text-white/85">{c.desc}</p>
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href={WA_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={c.waAria}
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-white px-8 text-[16px] font-semibold text-[#033a68] hover:bg-[#f2f7fb] sm:w-auto"
           >
-            {c.title}
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-[52ch] text-[15.5px] leading-[1.75] text-accent-ink-90">
-            {c.desc}
-          </p>
-
-          <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <a
-              href={WA_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={c.waAria}
-              className="
-                inline-flex items-center gap-2 rounded bg-white px-6 py-3.5
-                text-[15px] font-semibold text-ink
-                transition-all duration-200 hover:-translate-y-px hover:bg-[var(--surface)]
-              "
-            >
-              {c.primary}
-            </a>
-            <a
-              href="#harga"
-              className="
-                inline-flex items-center gap-2 rounded border border-accent-ink-25 px-6 py-3.5
-                text-[15px] font-semibold text-white
-                transition-all duration-200 hover:-translate-y-px hover:border-white
-              "
-            >
-              {c.secondary}
-            </a>
-          </div>
-
-          <p aria-hidden className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-ink-80">
-            {c.note}
-          </p>
-        </Reveal>
+            {c.primary}
+          </a>
+          <a
+            href="#harga"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] border border-white/60 px-8 text-[16px] font-semibold text-white hover:bg-white/10 sm:w-auto"
+          >
+            {c.secondary}
+          </a>
+        </div>
       </div>
     </section>
   );

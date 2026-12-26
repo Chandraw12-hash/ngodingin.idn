@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 const config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
@@ -8,31 +8,24 @@ const config = {
   theme: {
     extend: {
       colors: {
-        // Palet portofolio — warm cream + satu aksen biru (senada logo NG)
-        bg: "var(--bg)",
-        surface: "var(--surface)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        faint: "var(--faint)",
-        line: "var(--line)",
-        "ink-20": "var(--ink-20)",
-        accent: {
-          DEFAULT: "var(--accent)",
-          hover: "var(--accent-hover)",
-          ink: "var(--accent-ink)",
-          soft: "var(--accent-soft)",
-          "ink-80": "var(--accent-ink-80)",
-          "ink-90": "var(--accent-ink-90)",
-          "ink-25": "var(--accent-ink-25)",
+        brand: {
+          DEFAULT: "#033a68",
+          mid: "#0066b8",
+          light: "#0094ff",
         },
+        ink: "#0b1220",
+        muted: "#475569",
+        line: "#d7e3f0",
       },
       fontFamily: {
-        sans: ["var(--font-body)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         site: "1080px",
+      },
+      borderRadius: {
+        card: "12px",
+        btn: "8px",
       },
     },
   },

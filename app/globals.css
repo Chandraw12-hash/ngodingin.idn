@@ -1,25 +1,15 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ── Desain token — latar putih bersih, aksen biru senada logo NG ──────────── */
 :root {
+  --brand: #033a68;
+  --brand-mid: #0066b8;
+  --brand-light: #0094ff;
   --bg: #ffffff;
-  --surface: #f8fafc;
-  --ink: #0f172a;
-  --muted: #0f172aa3;
-  --faint: #0f172a6b;
-  --line: #0f172a1f;
-  --accent: #1e56d0;
-  --accent-hover: #16399e;
-  --accent-ink: #ffffff;
-  --accent-soft: #1e56d014;
-
-  /* Turunan warna aksen untuk paket "popular" (kartu aksen penuh) */
-  --accent-ink-80: rgba(255, 255, 255, 0.8);
-  --accent-ink-90: rgba(255, 255, 255, 0.9);
-  --accent-ink-25: rgba(255, 255, 255, 0.25);
-  --ink-20: rgba(15, 23, 42, 0.2);
+  --ink: #0b1220;
+  --muted: #475569;
+  --line: #d7e3f0;
 }
 
 html {
@@ -28,114 +18,59 @@ html {
 }
 
 body {
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Heading serif editorial — seperti portfolio */
-h1, h2, h3 {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+h1, h2, h3, h4 {
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: #0066b8;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand-light);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* Scrollbar — tipis & senada */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-/* ── Marquee tech stack ───────────────────────────────────────────────────── */
-@keyframes marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
-
-.marquee-track {
-  animation: marquee 45s linear infinite;
-  will-change: transform;
+::-webkit-scrollbar-track {
+  background: #ffffff;
 }
-
-.marquee-track:hover {
-  animation-play-state: paused;
+::-webkit-scrollbar-thumb {
+  background: #b9cee3;
+  border-radius: 999px;
 }
-
-/* ── Hero visual — animasi self-assembling browser mockup ────────────────── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
-}
-
-.anim-in {
-  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes barIn {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
-}
-
-.anim-bar {
-  transform-origin: left center;
-  animation: barIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes progressFill {
-  from { width: 4%; }
-  to   { width: 100%; }
-}
-
-.anim-progress {
-  width: 100%;
-  animation: progressFill 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
-}
-
-@keyframes floatY {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-7px); }
-}
-
-.float-a { animation: floatY 4.5s ease-in-out infinite; }
-.float-b { animation: floatY 5.4s ease-in-out 0.7s infinite; }
-
-@keyframes statusA { 0%, 52% { opacity: 1; } 58%, 100% { opacity: 0; } }
-@keyframes statusB { 0%, 52% { opacity: 0; } 58%, 100% { opacity: 1; } }
-
-.status-a { opacity: 1; animation: statusA 5s ease infinite; }
-.status-b { opacity: 0; animation: statusB 5s ease infinite; }
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-in, .anim-bar { animation: none; opacity: 1; transform: none; }
-  .anim-progress { animation: none; width: 100%; }
-  .float-a, .float-b { animation: none; }
-  .status-a { animation: none; opacity: 0; }
-  .status-b { animation: none; opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
+::-webkit-scrollbar-thumb:hover {
+  background: #7fa6c8;
 }

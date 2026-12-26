@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+﻿import { ReactNode } from "react";
 
 interface BadgeProps {
   children: ReactNode;
@@ -8,7 +8,7 @@ interface BadgeProps {
 export default function Badge({ children, className }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded border border-accent-soft bg-accent-soft px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-accent ${className || ""}`}
+      className={`inline-flex items-center rounded-[8px] border border-[#d7e3f0] bg-[#f2f7fb] px-3 py-1 text-[13px] font-medium text-[#033a68] ${className || ""}`}
     >
       {children}
     </span>

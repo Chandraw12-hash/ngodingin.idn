@@ -24,7 +24,7 @@ export default function Reveal({
   children,
   className = "",
   delay = 0,
-  distance = 28,
+  distance = 16,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -63,7 +63,7 @@ export default function Reveal({
         transform: shown
           ? "translate3d(0, 0, 0)"
           : `translate3d(0, ${distance}px, 0)`,
-        transition: `opacity 800ms ${EASE} ${delay}ms, transform 900ms ${EASE} ${delay}ms`,
+        transition: `opacity 600ms ${EASE} ${delay}ms, transform 700ms ${EASE} ${delay}ms`,
         willChange: shown ? "auto" : "opacity, transform",
       }}
     >

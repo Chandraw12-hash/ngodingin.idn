@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import { Poppins, Fraunces, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { LanguageProvider } from "../lib/i18n";
 import "./globals.css";
 
-// Body — Poppins (sama dengan portfolio)
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-body",
-});
-
-// Heading — Fraunces, serif editorial (sama dengan portfolio)
-const fraunces = Fraunces({
+// Satu keluarga font untuk seluruh halaman — heading & body.
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-display",
-});
-
-// Label kickers — JetBrains Mono
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-mono",
+  variable: "--font-sans",
 });
 
 const siteUrl = "https://ngodingin-id.vercel.app";
@@ -105,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${poppins.variable} ${fraunces.variable} ${monoFont.variable}`}>
+    <html lang="id" className={sans.variable}>
       <body>
         <script
           type="application/ld+json"

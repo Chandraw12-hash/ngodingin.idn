@@ -4,18 +4,20 @@
  */
 
 const id = {
+  a11y: {
+    skipToContent: "Lewati ke konten utama",
+  },
+
   nav: {
     links: [
-      { label: "Layanan",   href: "#layanan" },
-      { label: "Proses",    href: "#proses" },
+      { label: "Layanan", href: "#layanan" },
       { label: "Portfolio", href: "#portfolio" },
-      { label: "Harga",     href: "#harga" },
-      { label: "Testimoni", href: "#testimoni" },
-      { label: "Tentang",   href: "#tentang" },
+      { label: "Harga", href: "#harga" },
+      { label: "Proses", href: "#proses" },
+      { label: "FAQ", href: "#faq" },
     ],
-    cta: "Kontak",
-    drawerCta: "Konsultasi Gratis",
-    drawerNote: "Respon cepat <1 jam ⚡",
+    cta: "Konsultasi Gratis",
+    ctaAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
     openMenu: "Buka menu",
     closeMenu: "Tutup menu",
     navLabel: "Navigasi utama",
@@ -27,56 +29,49 @@ const id = {
 
   hero: {
     sectionLabel: "Hero — ngodingin.id",
-    kicker: "Jasa Pembuatan Website · UMKM Indonesia",
     titleA: "Website yang",
     titleAccent: "benar-benar",
     titleB: "bekerja untuk bisnis kamu.",
-    desc: "ngodingin.id membantu UMKM, sekolah, dan startup Indonesia tampil lebih terpercaya lewat website yang cepat, rapi, dan mudah dikelola — dari company profile sampai fullstack custom.",
-    links: [
-      { label: "Lihat layanan",   href: "#layanan" },
-      { label: "Lihat portfolio", href: "#portfolio" },
-      { label: "Lihat harga",     href: "#harga" },
-    ],
+    desc: "ngodingin.id bantu UMKM, sekolah, dan startup tampil lebih kredibel lewat website cepat dan rapi.",
     ctaPrimary: "Konsultasi Gratis",
-    ctaSecondary: "Paket & Harga",
-    meta: [
-      { label: "Harga",  value: "Mulai Rp 500rb" },
-      { label: "Durasi", value: "≤ 14 hari" },
-      { label: "Fokus",  value: "Company Profile · Landing Page · Fullstack App" },
-    ],
-    waAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
-    priceAria: "Lihat paket dan harga",
+    ctaPrimaryAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
+    ctaSecondary: "Lihat Portfolio",
+    visualAlt:
+      "Mockup website bisnis dengan navbar, teks utama, dan layout di tengah",
+    mockup: {
+      url: "contoh-bisnis.id",
+      logo: "BK",
+      brand: "Bisnis Kamu",
+      nav: ["Beranda", "Tentang", "Layanan", "Kontak"],
+      navCta: "Mulai",
+      kicker: "Company Profile",
+      title: "Tampil Profesional,\nDipercaya Pelanggan",
+      desc: "Profil, layanan, dan informasi penting bisnis kamu tersusun rapi dalam satu halaman.",
+      ctaPrimary: "Lihat Layanan",
+      ctaSecondary: "Hubungi Kami",
+      cards: [
+        { title: "Profil", desc: "Cerita & kredibilitas bisnis" },
+        { title: "Layanan", desc: "Produk dan penawaran utama" },
+        { title: "Kontak", desc: "Terhubung dengan pelanggan" },
+      ],
+    },
   },
 
-  visual: {
-    caption: "Fig 01 — Proses build website",
-    brand: "ngodingin.id",
-    alt: "Animasi proses ngodingin.id membangun dan meluncurkan website bisnis",
-    miniNav: "Kontak",
-    miniPrimary: "Konsultasi",
-    miniSecondary: "Harga",
-    deploy: "Deploy",
-    building: "Membangun…",
-    live: "Live ✓",
-    badge1: "Lighthouse 98",
-    badge2: "Mobile First",
-  },
-
-  marquee: {
-    label: "Teknologi yang kami gunakan",
+  floatingWa: {
+    label: "Konsultasi gratis via WhatsApp (buka tab baru)",
   },
 
   services: {
-    num: "02",
     kicker: "Layanan",
-    title: "Solusi lengkap untuk bisnis Anda.",
-    subtitle: "Dari company profile hingga website sekolah — kami bantu wujudkan digital presence yang sesuai kebutuhan bisnis Anda.",
+    title: "Solusi lengkap untuk bisnis kamu.",
+    subtitle:
+      "Dari company profile hingga website sekolah — kami bantu wujudkan kehadiran digital yang sesuai kebutuhan bisnis kamu.",
     headingId: "services-heading",
     listLabel: "Layanan inti",
     items: [
       {
         title: "Company Profile",
-        desc: "Tampilkan profil bisnis, layanan, dan portofolio Anda secara profesional di satu tempat.",
+        desc: "Tampilkan profil bisnis, layanan, dan portofolio kamu secara profesional di satu tempat.",
       },
       {
         title: "Website Sekolah & Instansi",
@@ -96,88 +91,63 @@ const id = {
     ],
   },
 
-  process: {
-    num: "03",
-    kicker: "Proses",
-    title: "Cara kerja kami.",
-    subtitle: "Transparan dari awal sampai live — kamu selalu tahu posisi project, tanpa drama vendor.",
-    headingId: "process-heading",
-    listLabel: "Langkah kerja",
-    steps: [
-      {
-        title: "Konsultasi",
-        desc: "Ceritakan kebutuhan bisnis kamu. Kami usulkan solusi, paket, dan estimasi biaya yang jelas — gratis, tanpa komitmen.",
-        timing: "Hari ke-1",
-      },
-      {
-        title: "Desain",
-        desc: "Susun struktur halaman dan desain antarmuka. Kamu review dulu sebelum satu baris kode pun ditulis.",
-        timing: "Hari ke-2–3",
-      },
-      {
-        title: "Development",
-        desc: "Coding fullstack: halaman, konten, integrasi peta, form, dan fitur lainnya. Update progres via WhatsApp.",
-        timing: "Hari ke-4–12",
-      },
-      {
-        title: "Launch",
-        desc: "Deploy ke domain & hosting, pasang SSL, setting SEO dasar, lalu serah terima singkat beserta dokumentasinya.",
-        timing: "Hari ke-13–14",
-      },
-    ],
-  },
-
   portfolio: {
-    num: "04",
     kicker: "Portfolio",
-    title: "Proyek pilihan.",
-    subtitle: "Beberapa project yang sudah kami kerjakan untuk UMKM, sekolah, dan instansi di Indonesia.",
+    title: "Project pilihan.",
+    subtitle:
+      "Beberapa project yang sudah kami kerjakan untuk UMKM, sekolah, dan instansi di Indonesia.",
     headingId: "portfolio-heading",
     listLabel: "Daftar project",
-    projects: [
+    problemLabel: "Masalah",
+    solutionLabel: "Solusi",
+    visit: "Lihat demo",
+    visitAria: "Lihat demo project",
+    items: [
       {
         category: "Sistem Informasi Desa",
-        description:
-          "Sistem informasi desa digital — surat online, booking fasilitas, pengaduan + peta, dan notifikasi WhatsApp.",
+        problem: "Layanan desa masih manual dan tersebar.",
+        solution:
+          "Sistem informasi desa terpadu — surat online, booking fasilitas, pengaduan + peta, dan notifikasi WhatsApp.",
       },
       {
         category: "Education",
-        description:
+        problem: "Informasi sekolah dan kegiatan belum terpusat.",
+        solution:
           "Website resmi sekolah dengan manajemen berita, galeri, data guru & siswa, dan dashboard admin.",
       },
       {
         category: "Landing Page",
-        description:
-          "Landing page modern untuk bengkel dengan booking service online dan testimoni pelanggan.",
+        problem: "Booking service masih dilakukan secara manual.",
+        solution:
+          "Landing page dengan booking service online dan testimoni pelanggan.",
       },
       {
         category: "Web Application",
-        description:
-          "Aplikasi web untuk digitalisasi layanan administrasi desa — pengajuan surat online dan pengelolaan data pelayanan.",
+        problem: "Pengajuan surat dan data pelayanan desa masih manual.",
+        solution:
+          "Aplikasi web untuk pengajuan surat online dan pengelolaan data pelayanan.",
       },
       {
         category: "Monitoring Kesehatan",
-        description:
-          "Aplikasi Laravel untuk pengelolaan data balita, ibu hamil, dan monitoring status gizi secara terpusat.",
-      },
-      {
-        category: "Project berikutnya",
-        description:
-          "Slot ini menunggu project Anda. Ceritakan kebutuhan website bisnis kamu, dan kami wujudkan.",
-        title: "Website bersama kami",
-        ctaBadge: "Konsultasi sekarang ↗",
+        problem: "Data balita, ibu hamil, dan status gizi tersebar.",
+        solution:
+          "Aplikasi Laravel untuk monitoring status gizi secara terpusat.",
       },
     ],
-    visit: "Kunjungi website",
-    visitAria: "Lihat project",
-    cardAria: "Project",
+    next: {
+      category: "Project berikutnya",
+      title: "Punya project berikutnya?",
+      desc: "Ceritakan kebutuhan website kamu, kami bantu wujudkan.",
+      cta: "Konsultasi Gratis",
+      ctaAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
+    },
   },
 
   pricing: {
-    num: "05",
     kicker: "Harga",
     title: "Pilih sesuai kebutuhan.",
-    subtitle: "Harga transparan, konsultasi gratis sebelum order. Khusus mahasiswa bisa nego & cicil.",
+    subtitle:
+      "Harga transparan, konsultasi gratis sebelum order. Khusus mahasiswa bisa nego & cicil.",
     headingId: "pricing-heading",
     listLabel: "Daftar paket harga",
     popularNote: "Paling dipilih",
@@ -187,6 +157,10 @@ const id = {
     plans: [
       {
         name: "Mahasiswa",
+        price: "Rp 500",
+        unit: "rb",
+        duration: "≤ 1 minggu",
+        popular: false,
         description: "Untuk portofolio, tugas akhir, atau UKM",
         features: [
           "Landing page / 1 halaman",
@@ -195,9 +169,14 @@ const id = {
           "Revisi 2x",
           "Tanpa domain & hosting",
         ],
+        waMessage: "Halo, saya tertarik dengan paket Mahasiswa (Rp 500rb).",
       },
       {
         name: "Standar",
+        price: "Rp 1,2",
+        unit: "jt",
+        duration: "≤ 3 minggu",
+        popular: true,
         description: "Company profile + domain & hosting",
         features: [
           "Multi halaman (Home, Tentang, Layanan, Kontak)",
@@ -207,9 +186,14 @@ const id = {
           "Hosting ringan 1 tahun",
           "Revisi 3x",
         ],
+        waMessage: "Halo, saya tertarik dengan paket Standar (Rp 1.2jt).",
       },
       {
         name: "Profesional",
+        price: "Rp 3",
+        unit: "jt",
+        duration: "Tergantung fitur",
+        popular: false,
         description: "Fitur custom sesuai kebutuhan bisnis kamu",
         features: [
           "Semua fitur Standar",
@@ -220,20 +204,52 @@ const id = {
           "Support prioritas",
           "Fitur tambahan sesuai request",
         ],
+        waMessage:
+          "Halo, saya tertarik dengan paket Profesional. Boleh konsultasi dulu?",
       },
     ],
     footnote:
       "* Domain & hosting bisa ditambahkan sesuai kebutuhan. Konsultasi pertama gratis tanpa komitmen — hubungi kami via WhatsApp untuk diskusi.",
   },
 
+  process: {
+    kicker: "Proses",
+    title: "Cara kerja kami.",
+    subtitle:
+      "Transparan dari awal sampai live — kamu selalu tahu posisi project, tanpa drama vendor.",
+    headingId: "process-heading",
+    listLabel: "Langkah kerja",
+    steps: [
+      {
+        title: "Konsultasi",
+        desc: "Ceritakan kebutuhan bisnis kamu. Kami usulkan solusi, paket, dan estimasi biaya yang jelas — gratis, tanpa komitmen.",
+        timing: "Langkah 1",
+      },
+      {
+        title: "Desain",
+        desc: "Susun struktur halaman dan desain antarmuka. Kamu review dulu sebelum satu baris kode pun ditulis.",
+        timing: "Langkah 2",
+      },
+      {
+        title: "Development",
+        desc: "Coding fullstack: halaman, konten, integrasi peta, form, dan fitur lainnya. Update progres via WhatsApp.",
+        timing: "Langkah 3",
+      },
+      {
+        title: "Launch",
+        desc: "Deploy ke domain & hosting, pasang SSL, setting SEO dasar, lalu serah terima singkat beserta dokumentasinya.",
+        timing: "Langkah 4",
+      },
+    ],
+  },
+
   testimonials: {
-    num: "06",
     kicker: "Testimoni",
     title: "Apa kata mereka.",
-    subtitle: "Dipercaya oleh klien UMKM, sekolah, dan pelaku bisnis lokal Indonesia.",
+    subtitle:
+      "Dipercaya oleh klien UMKM, sekolah, dan pelaku bisnis lokal Indonesia.",
     headingId: "testimonials-heading",
     listLabel: "Daftar testimoni klien",
-    ratingAria: "Penilaian",
     items: [
       {
         name: "Tim Manajemen Sekolah",
@@ -253,11 +269,32 @@ const id = {
     ],
   },
 
+  about: {
+    kicker: "Tentang",
+    title: "Partner digital untuk UMKM.",
+    subtitle:
+      "Kami percaya setiap bisnis berhak punya website profesional — tanpa mahal, tanpa ribet.",
+    headingId: "about-heading",
+    p1: "ngodingin.id hadir sebagai solusi pembuatan website untuk UMKM Indonesia yang ingin naik kelas. Setiap project ditangani secara fullstack — dari desain antarmuka, pengembangan sistem, hingga deploy ke server — dengan komunikasi langsung tanpa perantara.",
+    p2: "Dari company profile, landing page, hingga website resmi sekolah dan instansi — kami siap membantu bisnis kamu tampil lebih profesional dan menjangkau lebih banyak pelanggan.",
+    cta1: "Lihat Paket",
+    cta2: "Konsultasi Gratis",
+    cta2Aria: "Konsultasi gratis via WhatsApp (buka tab baru)",
+    whyLabel: "Kenapa kami",
+    valuesAria: "Keunggulan kami",
+    values: [
+      { title: "Terpercaya", desc: "Dipercaya klien UMKM & instansi di Indonesia" },
+      { title: "Tepat Waktu", desc: "Pengerjaan sesuai deadline yang disepakati" },
+      { title: "Fullstack", desc: "End-to-end, dari desain sampai deploy" },
+      { title: "Berkualitas", desc: "Kode bersih dan terstruktur dengan baik" },
+    ],
+  },
+
   faq: {
-    num: "07",
     kicker: "FAQ",
     title: "Pertanyaan yang sering ditanyakan.",
-    subtitle: "Tidak menemukan jawaban yang kamu cari? Langsung tanya via WhatsApp.",
+    subtitle:
+      "Tidak menemukan jawaban yang kamu cari? Langsung tanya via WhatsApp.",
     headingId: "faq-heading",
     listLabel: "Daftar pertanyaan",
     cta: "Tanya via WhatsApp",
@@ -265,7 +302,7 @@ const id = {
     items: [
       {
         q: "Berapa lama website selesai?",
-        a: "Tergantung paket yang dipilih. Paket Mahasiswa selesai dalam 1 minggu, paket Standar dan Profesional dalam 2 minggu. Durasi bisa lebih cepat tergantung kelengkapan materi dari kamu.",
+        a: "Tergantung paket yang dipilih. Paket Mahasiswa selesai dalam ≤ 1 minggu, paket Standar ≤ 3 minggu, dan paket Profesional tergantung fitur. Durasi bisa lebih cepat tergantung kelengkapan materi dari kamu.",
       },
       {
         q: "Apakah bisa cicil atau nego harga?",
@@ -276,7 +313,7 @@ const id = {
         a: "Revisi adalah perubahan desain atau konten setelah website selesai dibuat. Jumlah revisi sesuai paket — Mahasiswa 2x, Standar 3x, Profesional unlimited. Satu sesi revisi bisa mencakup beberapa perubahan sekaligus.",
       },
       {
-        q: "Apakah saya perlu menyiapkan materi sendiri?",
+        q: "Apakah kamu perlu menyiapkan materi sendiri?",
         a: "Iya, kamu perlu menyiapkan teks konten, foto, dan logo bisnis kamu. Kami akan bantu susun dan desainnya. Kalau belum punya foto, kami bisa bantu cari alternatif foto dari library gratis.",
       },
       {
@@ -294,74 +331,44 @@ const id = {
     ],
   },
 
-  about: {
-    num: "08",
-    kicker: "Tentang",
-    title: "Partner digital untuk UMKM.",
-    subtitle: "Kami percaya setiap bisnis berhak punya website profesional — tanpa mahal, tanpa ribet.",
-    headingId: "about-heading",
-    p1: "ngodingin.id hadir sebagai solusi pembuatan website untuk UMKM Indonesia yang ingin naik kelas. Setiap project ditangani secara fullstack — dari desain antarmuka, pengembangan sistem, hingga deploy ke server — dengan komunikasi langsung tanpa perantara.",
-    p2: "Dari company profile, landing page, hingga website resmi sekolah dan instansi — kami siap membantu bisnis Anda tampil lebih profesional dan menjangkau lebih banyak pelanggan.",
-    cta1: "Lihat Paket",
-    cta2: "Konsultasi Gratis",
-    cta2Aria: "Konsultasi gratis via WhatsApp (buka tab baru)",
-    whyLabel: "Kenapa kami",
-    valuesAria: "Keunggulan kami",
-    values: [
-      { title: "Terpercaya",  desc: "Dipercaya klien UMKM & instansi di Indonesia" },
-      { title: "Tepat Waktu", desc: "Pengerjaan sesuai deadline yang disepakati" },
-      { title: "Fullstack",   desc: "End-to-end, dari desain sampai deploy" },
-      { title: "Berkualitas", desc: "Kode bersih dan terstruktur dengan baik" },
-    ],
-    statsAria: "Statistik kami",
-    stats: [
-      { label: "Project selesai" },
-      { label: "Klien puas" },
-      { label: "Hari pengerjaan" },
-      { label: "Dukungan" },
-    ],
-  },
-
   cta: {
-    num: "09",
     kicker: "Mulai project",
     headingId: "cta-heading",
     title: "Punya ide website? Mari wujudkan.",
-    desc: "Konsultasi pertama gratis — ceritakan kebutuhanmu, kami bantu tentukan paket dan estimasi yang paling masuk akal.",
+    desc: "Konsultasi pertama gratis — ceritakan kebutuhan kamu, kami bantu tentukan paket dan estimasi yang paling masuk akal.",
     primary: "Konsultasi Gratis",
     secondary: "Lihat Paket & Harga",
-    note: "Respon <1 jam · Tanpa komitmen",
     waAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
   },
 
   footer: {
     label: "Footer",
     homeLabel: "ngodingin.id — halaman utama",
-    desc: "Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia — aman, rapi, dan beres tepat waktu.",
+    desc: "Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia.",
     socialsLabel: "Media sosial",
     socialInstagram: "Instagram ngodingin.id",
     socialEmail: "Email ngodingin.id",
     tabNote: "(buka tab baru)",
-    rights: "ngodingin.id — All rights reserved.",
+    rights: "ngodingin.id — Hak cipta dilindungi.",
     built: "Next.js · Laravel · Tailwind CSS",
     groups: {
       layanan: {
         heading: "Layanan",
         items: [
-          { label: "Company Profile",  href: "#layanan" },
-          { label: "Website Sekolah",  href: "#layanan" },
-          { label: "Landing Page",     href: "#layanan" },
+          { label: "Company Profile", href: "#layanan" },
+          { label: "Website Sekolah", href: "#layanan" },
+          { label: "Landing Page", href: "#layanan" },
         ],
       },
       navigasi: {
         heading: "Navigasi",
         items: [
-          { label: "Proses",     href: "#proses" },
-          { label: "Portfolio",  href: "#portfolio" },
-          { label: "Harga",      href: "#harga" },
-          { label: "Testimoni",  href: "#testimoni" },
-          { label: "FAQ",        href: "#faq" },
-          { label: "Tentang",    href: "#tentang" },
+          { label: "Portfolio", href: "#portfolio" },
+          { label: "Harga", href: "#harga" },
+          { label: "Proses", href: "#proses" },
+          { label: "Testimoni", href: "#testimoni" },
+          { label: "Tentang", href: "#tentang" },
+          { label: "FAQ", href: "#faq" },
         ],
       },
       kontak: {
@@ -375,18 +382,20 @@ const id = {
 type DictShape = typeof id;
 
 const en: DictShape = {
+  a11y: {
+    skipToContent: "Skip to main content",
+  },
+
   nav: {
     links: [
-      { label: "Services",   href: "#layanan" },
-      { label: "Process",    href: "#proses" },
-      { label: "Portfolio",  href: "#portfolio" },
-      { label: "Pricing",    href: "#harga" },
-      { label: "Testimonials", href: "#testimoni" },
-      { label: "About",      href: "#tentang" },
+      { label: "Services", href: "#layanan" },
+      { label: "Portfolio", href: "#portfolio" },
+      { label: "Pricing", href: "#harga" },
+      { label: "Process", href: "#proses" },
+      { label: "FAQ", href: "#faq" },
     ],
-    cta: "Contact",
-    drawerCta: "Free Consultation",
-    drawerNote: "Replies in <1 hour ⚡",
+    cta: "Free Consultation",
+    ctaAria: "Free consultation via WhatsApp (opens in a new tab)",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     navLabel: "Main navigation",
@@ -398,50 +407,43 @@ const en: DictShape = {
 
   hero: {
     sectionLabel: "Hero — ngodingin.id",
-    kicker: "Website Development · Indonesian SMBs",
     titleA: "Websites that",
-    titleAccent: "actually work",
-    titleB: "for your business.",
-    desc: "ngodingin.id helps Indonesian SMBs, schools, and startups look more credible with a website that is fast, tidy, and easy to manage — from company profiles to custom fullstack builds.",
-    links: [
-      { label: "View services",   href: "#layanan" },
-      { label: "View portfolio",  href: "#portfolio" },
-      { label: "View pricing",    href: "#harga" },
-    ],
+    titleAccent: "actually",
+    titleB: "work for your business.",
+    desc: "ngodingin.id helps Indonesian SMBs, schools, and startups look credible with fast, polished websites.",
     ctaPrimary: "Free Consultation",
-    ctaSecondary: "Packages & Pricing",
-    meta: [
-      { label: "Price",    value: "From Rp 500k" },
-      { label: "Timeline", value: "≤ 14 days" },
-      { label: "Focus",    value: "Company Profile · Landing Page · Fullstack App" },
-    ],
-    waAria: "Free consultation via WhatsApp (opens in a new tab)",
-    priceAria: "View packages and pricing",
+    ctaPrimaryAria: "Free consultation via WhatsApp (opens in a new tab)",
+    ctaSecondary: "View Portfolio",
+    visualAlt:
+      "Business website mockup with navbar, centered headline, and centered layout",
+    mockup: {
+      url: "contoh-bisnis.id",
+      logo: "YB",
+      brand: "Your Business",
+      nav: ["Home", "About", "Services", "Contact"],
+      navCta: "Start",
+      kicker: "Company Profile",
+      title: "Look Professional,\nEarn Customer Trust",
+      desc: "Your profile, services, and key business info neatly presented in one place.",
+      ctaPrimary: "View Services",
+      ctaSecondary: "Contact Us",
+      cards: [
+        { title: "Profile", desc: "Your story & credibility" },
+        { title: "Services", desc: "Core products and offers" },
+        { title: "Contact", desc: "Connect with customers" },
+      ],
+    },
   },
 
-  visual: {
-    caption: "Fig 01 — Website build process",
-    brand: "ngodingin.id",
-    alt: "Animation of ngodingin.id building and launching a business website",
-    miniNav: "Contact",
-    miniPrimary: "Consult",
-    miniSecondary: "Pricing",
-    deploy: "Deploy",
-    building: "Building…",
-    live: "Live ✓",
-    badge1: "Lighthouse 98",
-    badge2: "Mobile First",
-  },
-
-  marquee: {
-    label: "Technologies we use",
+  floatingWa: {
+    label: "Free consultation via WhatsApp (opens in a new tab)",
   },
 
   services: {
-    num: "02",
     kicker: "Services",
     title: "Complete solutions for your business.",
-    subtitle: "From company profiles to school websites — we build the digital presence your business actually needs.",
+    subtitle:
+      "From company profiles to school websites — we build the digital presence your business needs.",
     headingId: "services-heading",
     listLabel: "Core services",
     items: [
@@ -467,88 +469,63 @@ const en: DictShape = {
     ],
   },
 
-  process: {
-    num: "03",
-    kicker: "Process",
-    title: "How we work.",
-    subtitle: "Transparent from first chat to launch — you always know where your project stands, no vendor drama.",
-    headingId: "process-heading",
-    listLabel: "Working steps",
-    steps: [
-      {
-        title: "Consultation",
-        desc: "Tell us about your business. We propose a solution, package, and a clear cost estimate — free, no commitment.",
-        timing: "Day 1",
-      },
-      {
-        title: "Design",
-        desc: "We structure the pages and design the interface. You review it before a single line of code is written.",
-        timing: "Days 2–3",
-      },
-      {
-        title: "Development",
-        desc: "Fullstack coding: pages, content, map integration, forms, and any other features. Progress updates on WhatsApp.",
-        timing: "Days 4–12",
-      },
-      {
-        title: "Launch",
-        desc: "Deploy to domain & hosting, install SSL, set up basic SEO, then a short handover with documentation.",
-        timing: "Days 13–14",
-      },
-    ],
-  },
-
   portfolio: {
-    num: "04",
     kicker: "Portfolio",
     title: "Selected work.",
-    subtitle: "A few of the projects we have built for SMBs, schools, and institutions across Indonesia.",
+    subtitle:
+      "A few of the projects we have built for SMBs, schools, and institutions across Indonesia.",
     headingId: "portfolio-heading",
     listLabel: "Project list",
-    projects: [
+    problemLabel: "Problem",
+    solutionLabel: "Solution",
+    visit: "View demo",
+    visitAria: "View demo for",
+    items: [
       {
-        category: "Integrated Village Information System",
-        description:
-          "Digital village information system — online letters, facility booking, complaints + map, and WhatsApp notifications.",
+        category: "Village Information System",
+        problem: "Village services were still manual and scattered.",
+        solution:
+          "An integrated village information system — online letters, facility booking, complaints + map, and WhatsApp notifications.",
       },
       {
         category: "Education",
-        description:
-          "Official school website with news management, gallery, teacher & student data, and an admin dashboard.",
+        problem: "School information and activities were not yet centralized.",
+        solution:
+          "An official school website with news management, gallery, teacher & student data, and an admin dashboard.",
       },
       {
         category: "Landing Page",
-        description:
-          "Modern landing page for a workshop with online service booking and customer testimonials.",
+        problem: "Service bookings were still handled manually.",
+        solution:
+          "A landing page with online service booking and customer testimonials.",
       },
       {
         category: "Web Application",
-        description:
-          "Web app for digitizing village administration — online letter requests and service data management.",
+        problem: "Letter requests and village service data were still manual.",
+        solution:
+          "A web app for online letter requests and service data management.",
       },
       {
         category: "Health Monitoring",
-        description:
-          "Laravel app for managing toddler and pregnant-woman data with centralized nutrition-status monitoring.",
-      },
-      {
-        category: "Next project",
-        description:
-          "This slot is waiting for your project. Tell us your website needs, and we will build it.",
-        title: "Your website here",
-        ctaBadge: "Start now ↗",
+        problem: "Toddler, pregnant-woman, and nutrition data were scattered.",
+        solution:
+          "A centralized Laravel app for monitoring nutrition status.",
       },
     ],
-    visit: "Visit website",
-    visitAria: "View project",
-    cardAria: "Project",
+    next: {
+      category: "Next project",
+      title: "Have a project in mind?",
+      desc: "Tell us what your website needs and we will help bring it to life.",
+      cta: "Free Consultation",
+      ctaAria: "Free consultation via WhatsApp (opens in a new tab)",
+    },
   },
 
   pricing: {
-    num: "05",
     kicker: "Pricing",
     title: "Pick what fits.",
-    subtitle: "Transparent pricing, free consultation before you order. Student packages can be negotiated & paid in instalments.",
+    subtitle:
+      "Transparent pricing, free consultation before you order. Student packages can be negotiated & paid in instalments.",
     headingId: "pricing-heading",
     listLabel: "Pricing packages",
     popularNote: "Most chosen",
@@ -558,6 +535,10 @@ const en: DictShape = {
     plans: [
       {
         name: "Student",
+        price: "Rp 500",
+        unit: "k",
+        duration: "≤ 1 week",
+        popular: false,
         description: "For portfolios, final projects, or student organizations",
         features: [
           "Landing page / single page",
@@ -566,9 +547,14 @@ const en: DictShape = {
           "2 revisions",
           "No domain & hosting",
         ],
+        waMessage: "Hi, I'm interested in the Student package (Rp 500k).",
       },
       {
         name: "Standard",
+        price: "Rp 1.2",
+        unit: "m",
+        duration: "≤ 3 weeks",
+        popular: true,
         description: "Company profile + domain & hosting",
         features: [
           "Multi page (Home, About, Services, Contact)",
@@ -578,9 +564,14 @@ const en: DictShape = {
           "Lightweight hosting for 1 year",
           "3 revisions",
         ],
+        waMessage: "Hi, I'm interested in the Standard package (Rp 1.2m).",
       },
       {
         name: "Professional",
+        price: "Rp 3",
+        unit: "m",
+        duration: "Depends on features",
+        popular: false,
         description: "Custom features for your business needs",
         features: [
           "All Standard features",
@@ -591,20 +582,52 @@ const en: DictShape = {
           "Priority support",
           "Custom features on request",
         ],
+        waMessage:
+          "Hi, I'm interested in the Professional package. Can we talk it through first?",
       },
     ],
     footnote:
       "* Domain & hosting can be added as needed. The first consultation is free with no commitment — reach us on WhatsApp to talk it through.",
   },
 
+  process: {
+    kicker: "Process",
+    title: "How we work.",
+    subtitle:
+      "Transparent from first chat to launch — you always know where your project stands, no vendor drama.",
+    headingId: "process-heading",
+    listLabel: "Working steps",
+    steps: [
+      {
+        title: "Consultation",
+        desc: "Tell us about your business. We propose a solution, package, and a clear cost estimate — free, no commitment.",
+        timing: "Step 1",
+      },
+      {
+        title: "Design",
+        desc: "We structure the pages and design the interface. You review it before a single line of code is written.",
+        timing: "Step 2",
+      },
+      {
+        title: "Development",
+        desc: "Fullstack coding: pages, content, map integration, forms, and any other features. Progress updates on WhatsApp.",
+        timing: "Step 3",
+      },
+      {
+        title: "Launch",
+        desc: "Deploy to domain & hosting, install SSL, set up basic SEO, then a short handover with documentation.",
+        timing: "Step 4",
+      },
+    ],
+  },
+
   testimonials: {
-    num: "06",
     kicker: "Testimonials",
     title: "What they say.",
-    subtitle: "Trusted by SMB clients, schools, and local businesses across Indonesia.",
+    subtitle:
+      "Trusted by SMB clients, schools, and local businesses across Indonesia.",
     headingId: "testimonials-heading",
     listLabel: "Client testimonials",
-    ratingAria: "Rating",
     items: [
       {
         name: "School Management Team",
@@ -624,11 +647,32 @@ const en: DictShape = {
     ],
   },
 
+  about: {
+    kicker: "About",
+    title: "A digital partner for SMBs.",
+    subtitle:
+      "We believe every business deserves a professional website — without the high cost or the hassle.",
+    headingId: "about-heading",
+    p1: "ngodingin.id is the website solution for Indonesian businesses ready to level up. Every project is handled fullstack — from interface design to development and deployment — with direct communication, no middlemen.",
+    p2: "From company profiles and landing pages to official school and institution websites — we help your business look more professional and reach more customers.",
+    cta1: "View Packages",
+    cta2: "Free Consultation",
+    cta2Aria: "Free consultation via WhatsApp (opens in a new tab)",
+    whyLabel: "Why us",
+    valuesAria: "Our advantages",
+    values: [
+      { title: "Trusted", desc: "Trusted by SMB & institution clients in Indonesia" },
+      { title: "On Time", desc: "Delivered within the deadline we agreed on" },
+      { title: "Fullstack", desc: "End to end, from design to deployment" },
+      { title: "Quality", desc: "Clean, well-structured code" },
+    ],
+  },
+
   faq: {
-    num: "07",
     kicker: "FAQ",
     title: "Frequently asked questions.",
-    subtitle: "Did not find the answer you were looking for? Just ask on WhatsApp.",
+    subtitle:
+      "Did not find the answer you were looking for? Just ask on WhatsApp.",
     headingId: "faq-heading",
     listLabel: "Question list",
     cta: "Ask on WhatsApp",
@@ -636,7 +680,7 @@ const en: DictShape = {
     items: [
       {
         q: "How long does a website take?",
-        a: "It depends on the package you choose. The Student package is done in 1 week, Standard and Professional in 2 weeks. It can be faster depending on how ready your materials are.",
+        a: "It depends on the package you choose. The Student package is done in ≤ 1 week, Standard in ≤ 3 weeks, and Professional depends on the features. It can be faster depending on how ready your materials are.",
       },
       {
         q: "Can I pay in instalments or negotiate the price?",
@@ -647,7 +691,7 @@ const en: DictShape = {
         a: "A revision is a change to the design or content after the site is built. The number depends on the package — Student 2x, Standard 3x, Professional unlimited. One revision session can cover several changes at once.",
       },
       {
-        q: "Do I need to prepare the materials myself?",
+        q: "Do you need to prepare the materials yourself?",
         a: "Yes, please prepare your text, photos, and logo. We will help structure and design them. If you do not have photos yet, we can suggest free stock alternatives.",
       },
       {
@@ -665,50 +709,20 @@ const en: DictShape = {
     ],
   },
 
-  about: {
-    num: "08",
-    kicker: "About",
-    title: "A digital partner for SMBs.",
-    subtitle: "We believe every business deserves a professional website — without the high cost or the hassle.",
-    headingId: "about-heading",
-    p1: "ngodingin.id is the website solution for Indonesian businesses ready to level up. Every project is handled fullstack — from interface design to development and deployment — with direct communication, no middlemen.",
-    p2: "From company profiles and landing pages to official school and institution websites — we help your business look more professional and reach more customers.",
-    cta1: "View Packages",
-    cta2: "Free Consultation",
-    cta2Aria: "Free consultation via WhatsApp (opens in a new tab)",
-    whyLabel: "Why us",
-    valuesAria: "Our advantages",
-    values: [
-      { title: "Trusted",    desc: "Trusted by SMB & institution clients in Indonesia" },
-      { title: "On Time",    desc: "Delivered within the deadline we agreed on" },
-      { title: "Fullstack",  desc: "End to end, from design to deployment" },
-      { title: "Quality",    desc: "Clean, well-structured code" },
-    ],
-    statsAria: "Our statistics",
-    stats: [
-      { label: "Projects done" },
-      { label: "Happy clients" },
-      { label: "Days of work" },
-      { label: "Support" },
-    ],
-  },
-
   cta: {
-    num: "09",
     kicker: "Start a project",
     headingId: "cta-heading",
     title: "Have a website idea? Let us build it.",
     desc: "The first consultation is free — tell us what you need and we will help you pick the right package and estimate.",
     primary: "Free Consultation",
     secondary: "View Packages & Pricing",
-    note: "Reply <1 hour · No commitment",
     waAria: "Free consultation via WhatsApp (opens in a new tab)",
   },
 
   footer: {
     label: "Footer",
     homeLabel: "ngodingin.id — homepage",
-    desc: "Professional website development for Indonesian SMBs — safe, tidy, and delivered on time.",
+    desc: "Professional website development for Indonesian SMBs and businesses.",
     socialsLabel: "Social media",
     socialInstagram: "ngodingin.id on Instagram",
     socialEmail: "Email ngodingin.id",
@@ -719,20 +733,20 @@ const en: DictShape = {
       layanan: {
         heading: "Services",
         items: [
-          { label: "Company Profile",   href: "#layanan" },
-          { label: "School Website",    href: "#layanan" },
-          { label: "Landing Page",      href: "#layanan" },
+          { label: "Company Profile", href: "#layanan" },
+          { label: "School Website", href: "#layanan" },
+          { label: "Landing Page", href: "#layanan" },
         ],
       },
       navigasi: {
         heading: "Navigation",
         items: [
-          { label: "Process",      href: "#proses" },
-          { label: "Portfolio",    href: "#portfolio" },
-          { label: "Pricing",      href: "#harga" },
+          { label: "Portfolio", href: "#portfolio" },
+          { label: "Pricing", href: "#harga" },
+          { label: "Process", href: "#proses" },
           { label: "Testimonials", href: "#testimoni" },
-          { label: "FAQ",          href: "#faq" },
-          { label: "About",        href: "#tentang" },
+          { label: "About", href: "#tentang" },
+          { label: "FAQ", href: "#faq" },
         ],
       },
       kontak: {
