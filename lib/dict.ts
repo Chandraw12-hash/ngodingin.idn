@@ -32,7 +32,7 @@ const id = {
     titleA: "Website yang",
     titleAccent: "benar-benar",
     titleB: "bekerja untuk bisnis kamu.",
-    desc: "ngodingin.id bantu UMKM, sekolah, dan startup tampil lebih kredibel lewat website cepat dan rapi.",
+    desc: "Kami bantu UMKM, sekolah, dan bisnis lokal punya website yang rapi, cepat, dan mudah dihubungi pelanggan.",
     ctaPrimary: "Konsultasi Gratis",
     ctaPrimaryAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
     ctaSecondary: "Lihat Portfolio",
@@ -65,7 +65,7 @@ const id = {
     kicker: "Layanan",
     title: "Solusi lengkap untuk bisnis kamu.",
     subtitle:
-      "Dari company profile hingga website sekolah — kami bantu wujudkan kehadiran digital yang sesuai kebutuhan bisnis kamu.",
+      "Dari company profile sampai website sekolah. Kamu jelaskan kebutuhan, kami kerjakan dari desain sampai website siap dipakai.",
     headingId: "services-heading",
     listLabel: "Layanan inti",
     items: [
@@ -95,7 +95,7 @@ const id = {
     kicker: "Portfolio",
     title: "Project pilihan.",
     subtitle:
-      "Beberapa project yang sudah kami kerjakan untuk UMKM, sekolah, dan instansi di Indonesia.",
+      "Beberapa project yang pernah kami kerjakan untuk UMKM, sekolah, dan instansi.",
     headingId: "portfolio-heading",
     listLabel: "Daftar project",
     problemLabel: "Masalah",
@@ -147,7 +147,7 @@ const id = {
     kicker: "Harga",
     title: "Pilih sesuai kebutuhan.",
     subtitle:
-      "Harga transparan, konsultasi gratis sebelum order. Khusus mahasiswa bisa nego & cicil.",
+      "Harga jelas dari awal. Konsultasi gratis sebelum mulai. Untuk paket Mahasiswa, jadwal pembayaran bisa dibicarakan.",
     headingId: "pricing-heading",
     listLabel: "Daftar paket harga",
     popularNote: "Paling dipilih",
@@ -209,14 +209,14 @@ const id = {
       },
     ],
     footnote:
-      "* Domain & hosting bisa ditambahkan sesuai kebutuhan. Konsultasi pertama gratis tanpa komitmen — hubungi kami via WhatsApp untuk diskusi.",
+      "* Domain dan hosting bisa ditambahkan sesuai kebutuhan. Konsultasi pertama gratis, tanpa komitmen.",
   },
 
   process: {
     kicker: "Proses",
     title: "Cara kerja kami.",
     subtitle:
-      "Transparan dari awal sampai live — kamu selalu tahu posisi project, tanpa drama vendor.",
+      "Alur kerja jelas dari awal sampai website online. Kamu tahu progresnya di setiap tahap.",
     headingId: "process-heading",
     listLabel: "Langkah kerja",
     steps: [
@@ -244,27 +244,27 @@ const id = {
   },
 
   testimonials: {
-    kicker: "Testimoni",
-    title: "Apa kata mereka.",
+    kicker: "Yang kamu dapatkan",
+    title: "Bukan cuma jadi, tapi siap dipakai.",
     subtitle:
-      "Dipercaya oleh klien UMKM, sekolah, dan pelaku bisnis lokal Indonesia.",
+      "Setiap project dikerjakan dengan tujuan yang jelas: website mudah dipahami, mudah dihubungi, dan mudah dikembangkan.",
     headingId: "testimonials-heading",
-    listLabel: "Daftar testimoni klien",
+    listLabel: "Hal yang kamu dapatkan",
     items: [
       {
-        name: "Tim Manajemen Sekolah",
-        role: "SMP Negeri 3 Lubuk Pakam",
-        text: "Hasilnya rapi dan profesional banget. Prosesnya juga cepet, komunikasi lancar dari awal sampai selesai.",
+        name: "Tampilan rapi di semua perangkat",
+        role: "Mobile & desktop",
+        text: "Website dibuat responsif supaya nyaman dibuka dari HP maupun laptop, dengan struktur konten yang jelas.",
       },
       {
-        name: "Dewi Sartika",
-        role: "Pemilik Toko Fashion Lokal",
-        text: "Awalnya ragu mau bikin website, tapi setelah konsultasi langsung paham. Website-nya sesuai ekspektasi, desain clean dan enak dilihat.",
+        name: "Kontak yang mudah ditemukan",
+        role: "WhatsApp & info bisnis",
+        text: "Tombol WhatsApp, informasi layanan, dan detail penting ditata supaya calon pelanggan bisa langsung menghubungi kamu.",
       },
       {
-        name: "Fajar Nugroho",
-        role: "Mahasiswa & Pelaku UMKM",
-        text: "Dikerjain beneran dari nol, bukan template asal pakai. Codenya juga rapi jadi gampang kalau mau dikembangin lagi ke depannya.",
+        name: "Dasar yang siap dikembangkan",
+        role: "Sesuai kebutuhan",
+        text: "Struktur website dibuat rapi agar bisa ditambah fitur atau halaman baru saat bisnis kamu berkembang.",
       },
     ],
   },
@@ -275,18 +275,18 @@ const id = {
     subtitle:
       "Kami percaya setiap bisnis berhak punya website profesional — tanpa mahal, tanpa ribet.",
     headingId: "about-heading",
-    p1: "ngodingin.id hadir sebagai solusi pembuatan website untuk UMKM Indonesia yang ingin naik kelas. Setiap project ditangani secara fullstack — dari desain antarmuka, pengembangan sistem, hingga deploy ke server — dengan komunikasi langsung tanpa perantara.",
-    p2: "Dari company profile, landing page, hingga website resmi sekolah dan instansi — kami siap membantu bisnis kamu tampil lebih profesional dan menjangkau lebih banyak pelanggan.",
+    p1: "ngodingin.id membantu UMKM, sekolah, dan bisnis lokal membuat website yang rapi dan mudah dipakai. Setiap project dikerjakan langsung dari desain, pengembangan, sampai website online.",
+    p2: "Kamu bisa mulai dari company profile, landing page, sampai website sekolah atau instansi. Kami bantu susun tampilan dan kontennya supaya bisnis kamu lebih mudah dipercaya pelanggan.",
     cta1: "Lihat Paket",
     cta2: "Konsultasi Gratis",
     cta2Aria: "Konsultasi gratis via WhatsApp (buka tab baru)",
     whyLabel: "Kenapa kami",
-    valuesAria: "Keunggulan kami",
+    valuesAria: "Cara kerja kami",
     values: [
-      { title: "Terpercaya", desc: "Dipercaya klien UMKM & instansi di Indonesia" },
-      { title: "Tepat Waktu", desc: "Pengerjaan sesuai deadline yang disepakati" },
-      { title: "Fullstack", desc: "End-to-end, dari desain sampai deploy" },
-      { title: "Berkualitas", desc: "Kode bersih dan terstruktur dengan baik" },
+      { title: "Komunikasi langsung", desc: "Diskusi dan update progres lewat WhatsApp." },
+      { title: "Ruang lingkup jelas", desc: "Fitur, revisi, dan estimasi waktu disepakati di awal." },
+      { title: "Desain sampai online", desc: "Kami bantu dari tampilan, pengembangan, sampai website siap dipakai." },
+      { title: "Bantuan setelah launch", desc: "Ada dukungan setelah website online untuk penyesuaian kecil." },
     ],
   },
 
@@ -334,8 +334,8 @@ const id = {
   cta: {
     kicker: "Mulai project",
     headingId: "cta-heading",
-    title: "Punya ide website? Mari wujudkan.",
-    desc: "Konsultasi pertama gratis — ceritakan kebutuhan kamu, kami bantu tentukan paket dan estimasi yang paling masuk akal.",
+    title: "Siap bikin website yang lebih rapi?",
+    desc: "Ceritakan kebutuhan kamu lewat WhatsApp. Kami bantu tentukan paket, estimasi waktu, dan langkah berikutnya.",
     primary: "Konsultasi Gratis",
     secondary: "Lihat Paket & Harga",
     waAria: "Konsultasi gratis via WhatsApp (buka tab baru)",
@@ -344,7 +344,7 @@ const id = {
   footer: {
     label: "Footer",
     homeLabel: "ngodingin.id — halaman utama",
-    desc: "Jasa pembuatan website profesional untuk UMKM dan bisnis Indonesia.",
+    desc: "Jasa pembuatan website untuk UMKM, sekolah, dan bisnis lokal.",
     socialsLabel: "Media sosial",
     socialInstagram: "Instagram ngodingin.id",
     socialEmail: "Email ngodingin.id",
@@ -366,7 +366,7 @@ const id = {
           { label: "Portfolio", href: "#portfolio" },
           { label: "Harga", href: "#harga" },
           { label: "Proses", href: "#proses" },
-          { label: "Testimoni", href: "#testimoni" },
+          { label: "Hasil", href: "#testimoni" },
           { label: "Tentang", href: "#tentang" },
           { label: "FAQ", href: "#faq" },
         ],
@@ -410,7 +410,7 @@ const en: DictShape = {
     titleA: "Websites that",
     titleAccent: "actually",
     titleB: "work for your business.",
-    desc: "ngodingin.id helps Indonesian SMBs, schools, and startups look credible with fast, polished websites.",
+    desc: "We help small businesses, schools, and local brands get a clean, fast website that customers can trust and contact easily.",
     ctaPrimary: "Free Consultation",
     ctaPrimaryAria: "Free consultation via WhatsApp (opens in a new tab)",
     ctaSecondary: "View Portfolio",
@@ -443,7 +443,7 @@ const en: DictShape = {
     kicker: "Services",
     title: "Complete solutions for your business.",
     subtitle:
-      "From company profiles to school websites — we build the digital presence your business needs.",
+      "From company profiles to school websites. You share what you need, we handle the work from design to launch.",
     headingId: "services-heading",
     listLabel: "Core services",
     items: [
@@ -473,7 +473,7 @@ const en: DictShape = {
     kicker: "Portfolio",
     title: "Selected work.",
     subtitle:
-      "A few of the projects we have built for SMBs, schools, and institutions across Indonesia.",
+      "A few projects we have built for small businesses, schools, and institutions.",
     headingId: "portfolio-heading",
     listLabel: "Project list",
     problemLabel: "Problem",
@@ -525,7 +525,7 @@ const en: DictShape = {
     kicker: "Pricing",
     title: "Pick what fits.",
     subtitle:
-      "Transparent pricing, free consultation before you order. Student packages can be negotiated & paid in instalments.",
+      "Clear pricing from the start. Free consultation before we begin. For the Student package, payment schedule can be discussed.",
     headingId: "pricing-heading",
     listLabel: "Pricing packages",
     popularNote: "Most chosen",
@@ -587,14 +587,14 @@ const en: DictShape = {
       },
     ],
     footnote:
-      "* Domain & hosting can be added as needed. The first consultation is free with no commitment — reach us on WhatsApp to talk it through.",
+      "* Domain and hosting can be added as needed. The first consultation is free, with no commitment.",
   },
 
   process: {
     kicker: "Process",
     title: "How we work.",
     subtitle:
-      "Transparent from first chat to launch — you always know where your project stands, no vendor drama.",
+      "A clear process from first chat to launch. You always know the progress at each step.",
     headingId: "process-heading",
     listLabel: "Working steps",
     steps: [
@@ -622,27 +622,27 @@ const en: DictShape = {
   },
 
   testimonials: {
-    kicker: "Testimonials",
-    title: "What they say.",
+    kicker: "What you get",
+    title: "Not just finished, but ready to use.",
     subtitle:
-      "Trusted by SMB clients, schools, and local businesses across Indonesia.",
+      "Every project is built with a clear goal: a website that is easy to understand, easy to contact, and ready to grow.",
     headingId: "testimonials-heading",
-    listLabel: "Client testimonials",
+    listLabel: "What you get",
     items: [
       {
-        name: "School Management Team",
-        role: "SMP Negeri 3 Lubuk Pakam",
-        text: "The result was neat and truly professional. The process was fast and communication was smooth from start to finish.",
+        name: "Clean on every device",
+        role: "Mobile & desktop",
+        text: "Your website is responsive, so it feels comfortable to use on phones and laptops with a clear content structure.",
       },
       {
-        name: "Dewi Sartika",
-        role: "Local Fashion Store Owner",
-        text: "I was hesitant about building a website at first, but after the consultation it all made sense. The site matched our expectations — clean design, easy on the eyes.",
+        name: "Easy for customers to reach you",
+        role: "WhatsApp & business info",
+        text: "WhatsApp buttons, service info, and key details are placed clearly so potential customers can contact you right away.",
       },
       {
-        name: "Fajar Nugroho",
-        role: "Student & Small Business Owner",
-        text: "Built from scratch, not a rushed template. The code is clean too, so it is easy to keep improving later.",
+        name: "A base you can grow",
+        role: "As your needs change",
+        text: "The website structure is kept tidy so new pages or features can be added as your business grows.",
       },
     ],
   },
@@ -653,18 +653,18 @@ const en: DictShape = {
     subtitle:
       "We believe every business deserves a professional website — without the high cost or the hassle.",
     headingId: "about-heading",
-    p1: "ngodingin.id is the website solution for Indonesian businesses ready to level up. Every project is handled fullstack — from interface design to development and deployment — with direct communication, no middlemen.",
-    p2: "From company profiles and landing pages to official school and institution websites — we help your business look more professional and reach more customers.",
+    p1: "ngodingin.id helps small businesses, schools, and local brands build websites that are clean and easy to use. Every project is handled directly from design to development and launch.",
+    p2: "You can start with a company profile, landing page, or a school/institution website. We help structure the content so your business looks more credible to customers.",
     cta1: "View Packages",
     cta2: "Free Consultation",
     cta2Aria: "Free consultation via WhatsApp (opens in a new tab)",
     whyLabel: "Why us",
-    valuesAria: "Our advantages",
+    valuesAria: "How we work",
     values: [
-      { title: "Trusted", desc: "Trusted by SMB & institution clients in Indonesia" },
-      { title: "On Time", desc: "Delivered within the deadline we agreed on" },
-      { title: "Fullstack", desc: "End to end, from design to deployment" },
-      { title: "Quality", desc: "Clean, well-structured code" },
+      { title: "Direct communication", desc: "Discussion and progress updates through WhatsApp." },
+      { title: "Clear scope", desc: "Features, revisions, and timeline are agreed before work starts." },
+      { title: "Design to launch", desc: "We handle design, development, and getting your website ready to use." },
+      { title: "Post-launch help", desc: "Support after launch for small adjustments." },
     ],
   },
 
@@ -712,8 +712,8 @@ const en: DictShape = {
   cta: {
     kicker: "Start a project",
     headingId: "cta-heading",
-    title: "Have a website idea? Let us build it.",
-    desc: "The first consultation is free — tell us what you need and we will help you pick the right package and estimate.",
+    title: "Ready for a cleaner, more credible website?",
+    desc: "Tell us what you need on WhatsApp. We’ll help you choose a package, timeline, and the next step.",
     primary: "Free Consultation",
     secondary: "View Packages & Pricing",
     waAria: "Free consultation via WhatsApp (opens in a new tab)",
@@ -722,7 +722,7 @@ const en: DictShape = {
   footer: {
     label: "Footer",
     homeLabel: "ngodingin.id — homepage",
-    desc: "Professional website development for Indonesian SMBs and businesses.",
+    desc: "Website development for small businesses, schools, and local brands.",
     socialsLabel: "Social media",
     socialInstagram: "ngodingin.id on Instagram",
     socialEmail: "Email ngodingin.id",
@@ -744,7 +744,7 @@ const en: DictShape = {
           { label: "Portfolio", href: "#portfolio" },
           { label: "Pricing", href: "#harga" },
           { label: "Process", href: "#proses" },
-          { label: "Testimonials", href: "#testimoni" },
+          { label: "What you get", href: "#testimoni" },
           { label: "About", href: "#tentang" },
           { label: "FAQ", href: "#faq" },
         ],

@@ -13,16 +13,10 @@ export default function Testimonials() {
 
       <ul aria-label={c.listLabel} className="grid gap-6 md:grid-cols-3">
         {c.items.map((item) => (
-          <li key={item.name}>
-            <figure className="flex h-full flex-col rounded-[12px] border border-[#d7e3f0] bg-white p-6 md:p-8">
-              <blockquote className="flex-1 text-[16px] leading-relaxed text-[#033a68]/85">
-                &ldquo;{item.text}&rdquo;
-              </blockquote>
-              <figcaption className="mt-6 border-t border-[#d7e3f0] pt-4">
-                <p className="text-[15px] font-semibold text-[#033a68]">{item.name}</p>
-                <p className="mt-1 text-[14px] text-[#033a68]/70">{item.role}</p>
-              </figcaption>
-            </figure>
+          <li key={item.name} className="rounded-[12px] border border-[#d7e3f0] bg-white p-6 md:p-8">
+            <p className="text-[13px] font-medium text-[#0066b8]">{item.role}</p>
+            <h3 className="mt-3 text-[20px] font-semibold leading-snug text-[#033a68]">{item.name}</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#033a68]/80">{item.text}</p>
           </li>
         ))}
       </ul>

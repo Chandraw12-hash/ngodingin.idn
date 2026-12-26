@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Image from "next/image";
 import { Instagram, Mail } from "lucide-react";
 import { useLang } from "../../../lib/i18n";
 
@@ -21,8 +22,17 @@ export default function Footer() {
       <div className="mx-auto max-w-[1080px] px-5">
         <div className="grid grid-cols-2 gap-8 py-16 md:grid-cols-[1.5fr_1fr_1fr_1fr] md:gap-10">
           <div className="col-span-2 md:col-span-1">
-            <a href="/" aria-label={f.homeLabel} className="inline-flex min-h-[44px] items-center text-[20px] font-bold tracking-[-0.03em] text-white">
-              ngodingin<span className="text-white/75">.id</span>
+            <a href="/" aria-label={f.homeLabel} className="inline-flex min-h-[44px] items-center gap-3">
+              <Image
+                src="/logo/logo.jpeg"
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-[8px] object-cover"
+              />
+              <span className="text-[20px] font-bold tracking-[-0.03em] text-white">
+                ngodingin<span className="text-white/75">.id</span>
+              </span>
             </a>
             <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-white/80">{f.desc}</p>
 

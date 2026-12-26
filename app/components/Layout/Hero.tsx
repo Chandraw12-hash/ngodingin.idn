@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Image from "next/image";
 import { useLang } from "../../../lib/i18n";
 
 const WA_HREF =
@@ -38,7 +39,7 @@ export default function Hero() {
       id="beranda"
       aria-labelledby="hero-heading"
       style={{ background: BACKGROUND }}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-5 pb-24 pt-32 text-center text-white"
+      className="relative min-h-[100svh] overflow-hidden text-white"
     >
       <svg
         aria-hidden
@@ -63,34 +64,55 @@ export default function Hero() {
         </g>
       </svg>
 
-      <div className="relative mx-auto w-full max-w-[1080px]">
-        <h1
-          id="hero-heading"
-          className="mx-auto max-w-[14ch] text-[clamp(2.25rem,7vw,4.5rem)] font-medium leading-[1.3] tracking-[-0.02em]"
-        >
-          {c.title[0]} <span className={mark}>{c.title[1]}</span> {c.title[2]}{" "}
-          <span className={mark}>{c.title[3]}</span>
-        </h1>
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1080px] grid-cols-1 items-end gap-0 px-5 pt-24 lg:grid-cols-2 lg:gap-8">
+        <div className="order-2 relative flex items-end justify-center lg:order-1">
+          <div className="relative flex w-full max-w-[560px] items-end justify-center">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 left-1/2 w-[92%] -translate-x-1/2 rounded-t-full bg-[#F6F3EC]"
+              style={{ aspectRatio: "2 / 1" }}
+            />
+            <Image
+              src="/images/desaind-hero.png"
+              alt="Tim ngodingin.id siap membantu pembuatan website bisnis kamu"
+              width={851}
+              height={1410}
+              priority
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              className="hero-photo-enter relative z-[1] h-auto max-h-[56svh] w-full object-contain object-bottom sm:max-h-[64svh] lg:max-h-[80svh]"
+            />
+          </div>
+        </div>
 
-        <p className="mx-auto mt-6 max-w-[44ch] text-[16px] leading-relaxed text-white/90 md:text-[18px]">
-          {c.desc}
-        </p>
+        <div className="order-1 self-center pb-8 pt-4 text-center lg:order-2 lg:pb-16 lg:pt-0 lg:text-left">
+          <h1
+            id="hero-heading"
+            className="mx-auto max-w-[14ch] text-[clamp(2.25rem,6vw,4rem)] font-medium leading-[1.25] tracking-[-0.02em] lg:mx-0"
+          >
+            {c.title[0]} <span className={mark}>{c.title[1]}</span> {c.title[2]}{" "}
+            <span className={mark}>{c.title[3]}</span>
+          </h1>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
-            href={WA_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-white px-8 text-[16px] font-semibold text-[#033a68] hover:bg-[#f2f7fb] sm:w-auto"
-          >
-            {c.primary}
-          </a>
-          <a
-            href="#portfolio"
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] border border-white/60 px-8 text-[16px] font-semibold text-white hover:bg-white/10 sm:w-auto"
-          >
-            {c.secondary}
-          </a>
+          <p className="mx-auto mt-6 max-w-[44ch] text-[16px] leading-relaxed text-white/90 md:text-[18px] lg:mx-0">
+            {c.desc}
+          </p>
+
+          <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+            <a
+              href={WA_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] bg-white px-8 text-[16px] font-semibold text-[#033a68] hover:bg-[#f2f7fb] sm:w-auto"
+            >
+              {c.primary}
+            </a>
+            <a
+              href="#portfolio"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[8px] border border-white/60 px-8 text-[16px] font-semibold text-white hover:bg-white/10 sm:w-auto"
+            >
+              {c.secondary}
+            </a>
+          </div>
         </div>
       </div>
     </section>
