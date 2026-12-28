@@ -32,7 +32,7 @@ export default function Portfolio() {
               <div className="relative aspect-[16/10] border-b border-[#d7e3f0] bg-[#f2f7fb]">
                 <Image
                   src={project.image}
-                  alt={project.title}
+                  alt={`Tampilan website ${project.title} — ${p.items[i].category}`}
                   fill
                   sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top"

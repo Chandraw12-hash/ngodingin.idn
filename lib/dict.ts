@@ -63,23 +63,23 @@ const id = {
 
   services: {
     kicker: "Layanan",
-    title: "Solusi lengkap untuk bisnis kamu.",
+    title: "Jasa Pembuatan Website",
     subtitle:
-      "Dari company profile sampai website sekolah. Kamu jelaskan kebutuhan, kami kerjakan dari desain sampai website siap dipakai.",
+      "Jasa website UMKM dan bisnis: company profile, landing page, serta website sekolah dan sistem informasi. Kamu jelaskan kebutuhan, kami kerjakan dari desain sampai website siap dipakai.",
     headingId: "services-heading",
     listLabel: "Layanan inti",
     items: [
       {
-        title: "Company Profile",
-        desc: "Tampilkan profil bisnis, layanan, dan portofolio kamu secara profesional di satu tempat.",
+        title: "Jasa Company Profile",
+        desc: "Website company profile untuk menampilkan profil bisnis, layanan, dan portofolio kamu secara profesional di satu tempat.",
       },
       {
-        title: "Website Sekolah & Instansi",
-        desc: "Website resmi dengan manajemen berita, data guru/siswa, galeri, dan dashboard admin.",
+        title: "Website Sekolah & Sistem Informasi",
+        desc: "Website resmi sekolah dan instansi dengan manajemen berita, data guru/siswa, galeri, dan dashboard admin.",
       },
       {
-        title: "Landing Page",
-        desc: "Halaman fokus konversi untuk campaign, promo, atau peluncuran produk baru.",
+        title: "Jasa Landing Page",
+        desc: "Halaman fokus untuk campaign, promo, booking, atau peluncuran produk baru.",
       },
     ],
     includedLabel: "Sudah termasuk",
@@ -145,7 +145,7 @@ const id = {
 
   pricing: {
     kicker: "Harga",
-    title: "Pilih sesuai kebutuhan.",
+    title: "Paket jasa pembuatan website",
     subtitle:
       "Harga jelas dari awal. Konsultasi gratis sebelum mulai. Untuk paket Mahasiswa, jadwal pembayaran bisa dibicarakan.",
     headingId: "pricing-heading",
@@ -271,9 +271,9 @@ const id = {
 
   about: {
     kicker: "Tentang",
-    title: "Partner digital untuk UMKM.",
+    title: "Jasa website UMKM & bisnis lokal.",
     subtitle:
-      "Kami percaya setiap bisnis berhak punya website profesional — tanpa mahal, tanpa ribet.",
+      "Ngodingin.id melayani pembuatan website untuk UMKM, sekolah, dan bisnis lokal di Indonesia, termasuk Ciamis dan Tasikmalaya.",
     headingId: "about-heading",
     p1: "ngodingin.id membantu UMKM, sekolah, dan bisnis lokal membuat website yang rapi dan mudah dipakai. Setiap project dikerjakan langsung dari desain, pengembangan, sampai website online.",
     p2: "Kamu bisa mulai dari company profile, landing page, sampai website sekolah atau instansi. Kami bantu susun tampilan dan kontennya supaya bisnis kamu lebih mudah dipercaya pelanggan.",

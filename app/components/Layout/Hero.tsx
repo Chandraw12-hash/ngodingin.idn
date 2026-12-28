@@ -31,7 +31,7 @@ const BACKGROUND = `${line(80, 0.18)}, ${line(16, 0.05)},
 
 function HeroPhoto() {
   const common = {
-    alt: "Tim ngodingin.id siap membantu pembuatan website bisnis kamu",
+    alt: "Tim Ngodingin.id siap membantu jasa pembuatan website untuk bisnis dan UMKM",
     priority: true,
     decoding: "async" as const,
   };
